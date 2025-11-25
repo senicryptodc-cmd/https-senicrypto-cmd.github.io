@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trade With — Demo</title>
+  <meta name="description" content="Strategi cerdas trading & komunitas premium. Demo template mirip TradeWithXander" />
+  <style>
+    /* ---------- Basic reset & utilities ---------- */
+    :root{
+      --accent:#0f172a;        /* dark navy */
+      --primary:#0b5cff;       /* blue for CTAs */
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg:#f7f8fb;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#0b1220;
+      background:linear-gradient(180deg,#f8fafc 0%, #fff 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+    /* ---------- Header / Nav ---------- */
+    header{
+      backdrop-filter: blur(6px);
+      position:sticky;top:0;z-index:80;
+      background:rgba(255,255,255,0.6);
+      border-bottom:1px solid rgba(15,17,26,0.06);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--accent)}
+    .logo{
+      width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--primary),#7c3aed);
+      display:inline-flex;align-items:center;justify-content:center;color:white;font-weight:800;
+      box-shadow:0 6px 18px rgba(11,92,255,0.12);
+      font-size:18px;
+    }
+    .nav-right{display:flex;align-items:center;gap:12px}
+    .btn{padding:10px 16px;border-radius:8px;font-weight:600;cursor:pointer;border:0}
+    .btn.ghost{background:transparent;border:1px solid rgba(11,17,34,0.06);color:var(--accent)}
+    .btn.primary{background:var(--primary);color:white;box-shadow:0 8px 26px rgba(11,92,255,0.12)}
+    .hamburger{display:none;border:0;background:transparent;font-size:20px}
+
+    /* ---------- Hero ---------- */
+    .hero{padding:56px 0 36px}
+    .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center}
+    .eyebrow{color:var(--muted);font-weight:700;border-left:4px solid #fbbf24;padding-left:10px;margin-bottom:14px;display:inline-block}
+    h1{font-size:34px;margin:0 0 12px}
+    p.lead{color:var(--muted);margin:0 0 22px}
+    .hero-cta{display:flex;gap:12px;margin-top:14px}
+    .hero-card{
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border-radius:12px;padding:18px;border:1px solid rgba(11,17,34,0.05);
+      box-shadow:0 8px 30px rgba(9,30,66,0.04);
+    }
+    .stat-row{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px}
+    .stat{flex:1;text-align:center}
+    .stat b{display:block;font-size:18px}
+
+    /* ---------- Features ---------- */
+    .features{padding:28px 0}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:white;border-radius:12px;padding:18px;border:1px solid rgba(11,17,34,0.04)}
+    .feature h3{margin:8px 0 6px;font-size:18px}
+    .feature p{color:var(--muted);margin:0}
+
+    /* ---------- Pricing ---------- */
+    .pricing{padding:28px 0}
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .price{padding:18px;border-radius:12px;border:1px solid rgba(11,17,34,0.06);background:linear-gradient(180deg,#fff,#fbfdff)}
+    .price h4{margin:0 0 8px}
+    .price .amount{font-size:28px;font-weight:700;margin-bottom:8px}
+    .price ul{padding-left:18px;color:var(--muted);margin:8px 0 12px}
+
+    /* ---------- Testimonials ---------- */
+    .testimonials{padding:28px 0}
+    .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .testimonial{padding:16px;background:linear-gradient(180deg,#fff,#f7f9ff);border-radius:10px;border:1px solid rgba(11,17,34,0.03)}
+
+    /* ---------- FAQ ---------- */
+    .faq{padding:28px 0}
+    .faq-item{border-bottom:1px solid rgba(11,17,34,0.04);padding:12px 0}
+    .faq-q{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+    .faq-a{display:none;color:var(--muted);margin-top:8px}
+
+    /* ---------- Footer ---------- */
+    footer{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid rgba(11,17,34,0.04);margin-top:36px}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:980px){
+      .hero-grid{grid-template-columns:1fr;gap:18px}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .pricing-grid{grid-template-columns:repeat(2,1fr)}
+      .test-grid{grid-template-columns:repeat(2,1fr)}
+      .hamburger{display:inline-block}
+      .nav-right .btn.ghost{display:none}
+    }
+    @media (max-width:560px){
+      .grid-3{grid-template-columns:1fr}
+      .pricing-grid{grid-template-columns:1fr}
+      .test-grid{grid-template-columns:1fr}
+      h1{font-size:28px}
+      .logo{width:36px;height:36px;font-size:14px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="logo">TW</span>
+        <div>
+          <div style="font-size:14px">TradeWith</div>
+          <div style="font-size:11px;color:var(--muted)">Community & Signals</div>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <button class="btn ghost" onclick="location.href='#pricing'">Pricing</button>
+        <button class="btn ghost" onclick="location.href='#faq'">FAQ</button>
+        <button class="btn" onclick="location.href='https://discord.com'">Login</button>
+        <button class="btn primary" onclick="location.href='https://discord.com'">SIGN UP</button>
+        <button class="hamburger" aria-label="menu" onclick="toggleMobile()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Strategi & Komunitas</span>
+          <h1>Strategi cerdas trading crypto untuk Gandain Uang Kalian.</h1>
+          <p class="lead">Akses outlook pasar, modul pembelajaran, alpha calls, dan komunitas diskusi. Cocok untuk pemula sampai pro.</p>
+
+          <div class="hero-cta">
+            <button class="btn primary" onclick="location.href='#pricing'">Gabung Sekarang</button>
+            <button class="btn ghost" onclick="location.href='#faq'">Lihat FAQ</button>
+          </div>
+
+          <div style="margin-top:18px" class="stat-row">
+            <div class="stat">
+              <span style="color:var(--muted)">Member</span>
+              <b>5k+</b>
+            </div>
+            <div class="stat">
+              <span style="color:var(--muted)">Testimoni puas</span>
+              <b>81%</b>
+            </div>
+            <div class="stat">
+              <span style="color:var(--muted)">Data premium</span>
+              <b>Bloomberg, Kaito</b>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <!-- EDIT HERE: ganti gambar atau embed video -->
+          <div style="height:220px;border-radius:8px;background:linear-gradient(180deg,#eef2ff,#ffffff);display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700;">
+            HERO IMAGE / VIDEO
+          </div>
+
+          <div style="margin-top:14px">
+            <strong>Free Modul & Bonus</strong>
+            <p style="margin:8px 0;color:var(--muted)">Akses free module untuk member baru + welcome call tiap bulan.</p>
+            <div style="display:flex;gap:8px">
+              <button class="btn primary" onclick="location.href='#pricing'">Dapatkan Akses</button>
+              <button class="btn ghost" onclick="location.href='https://discord.com'">Join Discord</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+      <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:12px">
+        <h2 style="margin:0">Kenapa bergabung?</h2>
+        <div style="color:var(--muted)">Komunitas + research + signals</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card feature">
+          <h3>Akses Data Premium</h3>
+          <p>Data dari Bloomberg dan sumber institusi untuk keputusan trading yang lebih baik.</p>
+        </div>
+        <div class="card feature">
+          <h3>Alpha Calls</h3>
+          <p>Sinyal trading dan rekomendasi entry/exit dengan risk management.</p>
+        </div>
+        <div class="card feature">
+          <h3>Modul Pembelajaran</h3>
+          <p>Belajar dari nol sampai mahir lewat modul dan coaching.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="pricing">
+      <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:12px">
+        <h2 style="margin:0">Pilih Paket</h2>
+        <div style="color:var(--muted)">Mulai dari trial sampai full access</div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price">
+          <h4>Basic</h4>
+          <div class="amount">Rp499.000 / 6 bulan</div>
+          <ul>
+            <li>Access modul dasar</li>
+            <li>Role di komunitas</li>
+            <li>Support via chat</li>
+          </ul>
+          <button class="btn primary" onclick="location.href='https://discord.com'">Pilih Basic</button>
+        </div>
+
+        <div class="price" style="border:2px solid #0b5cff;">
+          <h4>Premium</h4>
+          <div class="amount">Rp4.700.000 / 12 bulan</div>
+          <ul>
+            <li>Semua basic</li>
+            <li>Alpha calls & signals</li>
+            <li>Weekly live session</li>
+          </ul>
+          <button class="btn primary" onclick="location.href='https://discord.com'">Pilih Premium</button>
+        </div>
+
+        <div class="price">
+          <h4>Enterprise</h4>
+          <div class="amount">Rp12.000.000 / 12 bulan</div>
+          <ul>
+            <li>Private coaching</li>
+            <li>Dedicated research</li>
+            <li>Offline meetup</li>
+          </ul>
+          <button class="btn primary" onclick="location.href='https://discord.com'">Hubungi Sales</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+      <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:12px">
+        <h2 style="margin:0">Apa kata mereka</h2>
+        <div style="color:var(--muted)">Testimoni asli dari member</div>
+      </div>
+
+      <div class="test-grid">
+        <div class="testimonial">
+          <strong>Rizky, 28</strong>
+          <p style="margin:8px 0;color:var(--muted)">"Belajar dari sini bikin saya lebih disiplin. Winrate saya naik signifikan."</p>
+        </div>
+        <div class="testimonial">
+          <strong>Siti, 34</strong>
+          <p style="margin:8px 0;color:var(--muted)">"Materinya mudah dipahami, komunitas sangat membantu."</p>
+        </div>
+        <div class="testimonial">
+          <strong>Amin, 22</strong>
+          <p style="margin:8px 0;color:var(--muted)">"Alpha calls mereka jelas dan terukur."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq">
+      <h2 style="margin-bottom:12px">Pertanyaan yang sering diajukan</h2>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(0)">
+          <div><strong>Apakah ini menjamin profit?</strong></div>
+          <div style="color:var(--muted)">+</div>
+        </div>
+        <div class="faq-a">Kami tidak menjamin profit. Semua informasi bersifat edukasi dan ada risiko. Lihat disclaimer kami.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(1)">
+          <div><strong>Bagaimana cara bergabung?</strong></div>
+          <div style="color:var(--muted)">+</div>
+        </div>
+        <div class="faq-a">Klik "Gabung Sekarang" atau pilih paket, lalu ikuti instruksi pembayaran & join Discord.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(2)">
+          <div><strong>Apa saja metode pembayaran?</strong></div>
+          <div style="color:var(--muted)">+</div>
+        </div>
+        <div class="faq-a">Transfer bank lokal, kartu, dan e-wallet (opsional tergantung pengaturan admin).</div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container" style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap">
+        <div style="max-width:420px">
+          <div style="display:flex;align-items:center;gap:10px"><span class="logo" style="width:40px;height:40px">TW</span><div style="font-weight:700">TradeWith</div></div>
+          <p style="color:var(--muted);margin-top:10px">Komunitas edukasi trading crypto. Informasi bersifat edukasi bukan nasihat keuangan.</p>
+        </div>
+        <div>
+          <div style="font-weight:700;margin-bottom:8px">Kontak</div>
+          <div style="color:var(--muted)">+62 812-3456-7890<br/>[email protected]</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:700;margin-bottom:8px">Alamat</div>
+          <div style="color:var(--muted)">Kantor Demo, Jakarta</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // mobile nav (simple)
+    function toggleMobile(){
+      alert('Gunakan tombol Sign Up / Login di kanan untuk akses. (Template statis)');
+    }
+
+    // FAQ toggle
+    function toggleFAQ(i){
+      const faqs = document.querySelectorAll('.faq-item');
+      const item = faqs[i];
+      if(!item) return;
+      const a = item.querySelector('.faq-a');
+      const sign = item.querySelector('.faq-q div:last-child');
+      if(a.style.display === 'block'){
+        a.style.display = 'none';
+        sign.textContent = '+';
+      } else {
+        a.style.display = 'block';
+        sign.textContent = '−';
+      }
+    }
+  </script>
+</body>
+</html>
